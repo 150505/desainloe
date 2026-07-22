@@ -4,9 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Models\Variant;
-
-
 
 class OrderItem extends Model
 {
@@ -20,7 +17,7 @@ class OrderItem extends Model
 
     public function order(): BelongsTo
     {
-        return $this->belongsTo(Order::class. 'variant_id');
+        return $this->belongsTo(Order::class);
     }
 
     public function product(): BelongsTo
@@ -28,11 +25,8 @@ class OrderItem extends Model
         return $this->belongsTo(Product::class);
     }
 
-    // kalau kamu memang punya tabel variants
     public function variant(): BelongsTo
     {
         return $this->belongsTo(Variant::class);
     }
-    
-    
 }
